@@ -1,0 +1,13 @@
+{
+  "name": "Sistemi-Dinamici",
+  "main_doc": "main.tex",
+  "engine": "latexmk",
+  "checkpoints": {
+    "mode": "engine_dependencies"
+  },
+  "color": "",
+  "kind": "",
+  "exports": [],
+  "hidden": false,
+  "forked_from": null
+}
