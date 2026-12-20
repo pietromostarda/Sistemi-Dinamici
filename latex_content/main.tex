@@ -3653,6 +3653,342 @@ dove abbiamo:
 \end{figure}
 \end{examplebox}
 \newpage
+\subsection{Risposta indiciale}
+Vediamo in questo paragrafo la \textbf{risposta indiciale} (o risposta al gradino), la quale ci permetterà di studiare come risponde il nostro sistema all'applicazione di un \textbf{gradino unitario} $u(t)$.
+\begin{definitionbox}
+La \textbf{risposta indiciale} rappresenta la \textbf{risposta forzata} di un sistema dinamico LTI ad un gradino unitario $u(t) = \delta_{-1}(t)$.
+
+La \textbf{trasformata di Laplace} del gradino unitario è uguale a:
+\[
+\mathcal{L}\{u(t)\} = \frac{1}{s}
+\]
+Come abbiamo visto, nel dominio di Laplace la \textbf{risposta forzata} (cioè quando lo stato iniziale $x_0$ è nullo) è uguale a:
+\[
+Y_f(s) = W(s)\cdot U(s)
+\]
+e sostituendo a $U(s)$ la trasformata del gradino $u(t)$ otteniamo la \textbf{risposta indiciale}:
+\[
+\boxed{
+Y_f(s) = W(s) \cdot \frac{1}{s}
+}
+\]
+Questa risposta, come vedremo, ha molte proprietà che ci torneranno utili nello studio dei sistemi LTI.
+\end{definitionbox}
+
+\subsection*{Valore a regime}
+Come abbiamo visto nel paragrafo precedente, la \textbf{risposta forzata} di un sistema può essere divisa in due componenti:
+\[
+y_f(t)=\underbrace{y_t(t)}_{\text{Risposta transitoria}}+  \underbrace{y_r(t)}_{\text{Risposta a regime}}
+\]
+concentriamoci ora sulla \textbf{risposta a regime} $y_r(t)$ (la quale esiste se e solo se il sistema è stabile esternamente nello stato zero), che come sappiamo rappresenta il valore al quale si assesterà il sistema per $t \to \infty$ a seguito dell'applicazione di un ingresso.
+
+La \textbf{risposta indiciale}, insieme al \textbf{teorema del valore finale}, ci permetterà di calcolare il \textbf{valore a regime} di un sistema LTI stabile.
+
+Il \textbf{teorema del valore finale} asserisce che, se il limite esiste:
+\[
+  \lim_{t \to \infty} f(t) = \lim_{s \to 0^+} s F(s)
+\]
+applicandolo alla \textbf{risposta forzata} $Y_f(s) = \dfrac{W(s)}{s}$ otterremo:
+\[
+     \lim_{t \to \infty} y_f(t) = \lim_{s \to 0^+} s Y_f(s) =  \lim_{s \to 0^+} s \cdot \frac{W(s)}{s} = W(0)
+\]
+abbiamo quindi che il \textbf{valore a regime} corrisponde al \textbf{guadagno statico} del sistema $W(0)$.
+\begin{notabox}
+Il teorema del valore finale si può applicare solo se tutti i poli di $sY_f(s) = W(s)$ hanno parte reale negativa, cioè se il sistema è \textbf{stabile esternamente}. Per un sistema instabile il limite non esiste, oppure il valore che si ottiene non ha alcun significato.
+\end{notabox}
+In figura vediamo la scomposizione della risposta forzata nelle sue due componenti: la risposta a regime $y_r(t) = W(0)$ è costante, mentre la risposta transitoria $y_t(t) = y_f(t) - y_r(t)$ si estingue per $t\to\infty$.
+
+\begin{figure}[H]
+  \centering
+  \vspace{0.5em}
+  \begin{tikzpicture}[>=Stealth]
+    \begin{axis}[
+      width=0.92\textwidth, height=6.5cm,
+      axis lines=middle, xmin=0, xmax=8, ymin=-1.1, ymax=1.5,
+      xtick=\empty, ytick={1}, yticklabels={$W(0)$},
+      xlabel={$t$}, xlabel style={at={(ticklabel* cs:1)}, anchor=west},
+      tick label style={font=\small}, label style={font=\small},
+      legend style={at={(0.5,-0.08)}, anchor=north, legend columns=3, font=\small, draw=none},
+      clip=false
+    ]
+      \addplot[domain=0:8, samples=400, thick, blue]
+        {1 - exp(-0.8*x)/0.9165*sin(deg(1.8330*x)+66.42)};
+      \addlegendentry{$y_f(t)$}
+      \addplot[domain=0:8, samples=2, thick, dashed, black] {1};
+      \addlegendentry{$y_r(t)=W(0)$}
+      \addplot[domain=0:8, samples=400, thick, dotted, orange!90!black]
+        {- exp(-0.8*x)/0.9165*sin(deg(1.8330*x)+66.42)};
+      \addlegendentry{$y_t(t)$}
+    \end{axis}
+  \end{tikzpicture}
+  \vspace{0.5em}
+  \caption{Risposta forzata $y_f(t)$ come somma della risposta a regime $y_r(t)$ e della risposta transitoria $y_t(t)$, che tende a $0$.}
+  \label{fig:regime_transitorio}
+\end{figure}
+
+\subsection*{Indici di prestazione}
+Come abbiamo visto, nella risposta forzata $y_f$ è anche presente un termine $y_t(t)$, che rappresenta la \textbf{risposta transitoria} del sistema e che, come sappiamo, tenderà a $0$ per $t \to \infty$.
+
+Ci chiediamo ora con che velocità e con che qualità il nostro sistema si avvicinerà al \textbf{valore di regime} durante la fase transitoria, ed è per questo che introduciamo i seguenti \textbf{parametri}:
+\begin{definitionbox}
+\begin{enumerate}
+    \item \textbf{Tempo di salita}\\
+    Il \textbf{tempo di salita}, che indicheremo con $T_s$, indica il tempo necessario affinché la \textbf{risposta forzata} $y_f(t)$ passi dal $10\%$ al $90\%$ del valore di \textbf{regime}.
+
+    Per calcolarlo bisogna prima determinare il \textbf{valore a regime} tramite la risposta indiciale, ed in seguito calcolare gli istanti di tempo $t_{10}$ e $t_{90}$ nei quali il sistema avrà raggiunto rispettivamente il $10\%$ e il $90\%$ del valore a regime.
+
+    Il tempo di salita $T_s$ sarà uguale a:
+    \[
+    T_s = t_{90} - t_{10}
+    \]
+\item \textbf{Sovraelongazione} \\
+    La \textbf{sovraelongazione} indica il massimo scostamento della risposta rispetto al \textbf{valore di regime}, e si calcola come:
+    \[
+    \hat{s} = \frac{y_{\max}-y(\infty)}{y(\infty)}
+    \]
+    (di solito espressa in percentuale, moltiplicando per $100$).
+\item \textbf{Tempo di assestamento}\\
+      Il \textbf{tempo di assestamento} $T_a$ indica il primo istante di tempo a partire dal quale la risposta del sistema si mantiene all'interno di una \textbf{fascia di tolleranza} $\pm \varepsilon$ (di solito del $2\%$ o del $5\%$) rispetto al \textbf{valore di regime} $y(\infty)$.
+
+    Se il sistema ha poli \textbf{puramente reali}, il \textbf{tempo di assestamento} corrisponde a:
+      \begin{itemize}
+        \item \textbf{Tolleranza $5\%$}: $T_a \simeq 3 \tau$
+        \item \textbf{Tolleranza $2\%$}: $T_a \simeq 4 \tau$
+      \end{itemize}
+dove $\tau$ indica la \textbf{costante di tempo} del \textbf{polo dominante}, cioè il polo più vicino all'asse immaginario (quello con la parte reale di modulo più piccolo):
+\[
+    p = -\frac{1}{\tau}
+\]
+Se nel sistema sono presenti \textbf{poli complessi}, il \textbf{tempo di assestamento} corrisponde a:
+\begin{itemize}
+     \item \textbf{Tolleranza $5\%$}: $T_a \simeq \dfrac{3}{|\sigma|}$
+     \item \textbf{Tolleranza $2\%$}: $T_a \simeq \dfrac{4}{|\sigma|}$
+\end{itemize}
+dove $\sigma$ corrisponde alla parte reale dei poli, $\sigma = - \zeta{\omega}_n$, $\zeta$ è lo smorzamento e $\omega_n$ la pulsazione naturale.
+
+Nel caso siano presenti più coppie di \textbf{poli complessi}, sarà necessario considerare quella con la parte reale di modulo più piccolo, cioè la più vicina all'asse immaginario.
+\item \textbf{Tempo di picco} \\
+      Il \textbf{tempo di picco}, che si indica con $T_p$, è l'istante in cui l'uscita raggiunge il suo \textbf{primo massimo relativo}.
+\end{enumerate}
+\end{definitionbox}
+Questi indici si leggono direttamente sul grafico della risposta indiciale. La figura seguente mostra la risposta di un sistema con poli complessi coniugati, con il \textbf{tempo di salita} $T_s=t_{90}-t_{10}$, la \textbf{sovraelongazione} $\hat s$ e il \textbf{tempo di picco} $T_p$:
+
+\begin{figure}[H]
+  \centering
+  \vspace{0.5em}
+  \begin{tikzpicture}[>=Stealth]
+    \begin{axis}[
+      width=0.85\textwidth, height=7cm,
+      axis lines=left, xmin=0, xmax=8, ymin=0, ymax=1.5,
+      xlabel={$t$}, ylabel={$y_f(t)$},
+      xtick={0.240,0.972,1.714}, xticklabels={$t_{10}$,$t_{90}$,$T_p$},
+      ytick={0.1,0.9,1.2538},
+      yticklabels={$0{,}1\,y(\infty)$,$0{,}9\,y(\infty)$,$y_{\max}$},
+      tick label style={font=\small}, label style={font=\small},
+      clip=false
+    ]
+      \addplot[domain=0:8, samples=400, thick, blue]
+        {1 - exp(-0.8*x)/0.9165*sin(deg(1.8330*x)+66.42)};
+      % livelli e istanti
+      \draw[dashed, gray] (axis cs:0,1) -- (axis cs:8,1);
+      \node[font=\small, right] at (axis cs:8,1) {$y(\infty)$};
+      \draw[dotted, gray] (axis cs:0,0.1) -- (axis cs:0.240,0.1) -- (axis cs:0.240,0);
+      \draw[dotted, gray] (axis cs:0,0.9) -- (axis cs:0.972,0.9) -- (axis cs:0.972,0);
+      \draw[dotted, gray] (axis cs:0,1.2538) -- (axis cs:6.3,1.2538);
+      \draw[dotted, gray] (axis cs:1.714,1.2538) -- (axis cs:1.714,0);
+      % tempo di salita
+      \draw[<->, thick, red!70!black] (axis cs:0.240,0.1) -- (axis cs:0.972,0.1);
+      \node[font=\small, red!70!black, above] at (axis cs:0.606,0.1) {$T_s$};
+      % sovraelongazione
+      \draw[<->, thick, red!70!black] (axis cs:6.3,1) -- (axis cs:6.3,1.2538);
+      \node[font=\small, red!70!black, right] at (axis cs:6.35,1.127) {$\hat s\, y(\infty)$};
+      % picco
+      \addplot[only marks, mark=*, mark size=1.8pt, red!70!black] coordinates {(1.714,1.2538)};
+    \end{axis}
+  \end{tikzpicture}
+  \vspace{0.5em}
+  \caption{Risposta indiciale di un sistema del secondo ordine con $\zeta=0{,}4$ e $\omega_n=2$ rad/s: tempo di salita $T_s$, sovraelongazione $\hat s$ e tempo di picco $T_p$.}
+  \label{fig:indici_salita_picco}
+\end{figure}
+
+Il \textbf{tempo di assestamento} si legge invece rispetto alla \textbf{fascia di tolleranza} intorno al valore di regime: $T_a$ è l'ultimo istante in cui la risposta esce dalla fascia, e da lì in poi vi rimane. Le curve tratteggiate sono gli \textbf{inviluppi} $1 \pm \dfrac{e^{-\zeta\omega_n t}}{\sqrt{1-\zeta^2}}$ della risposta: ci dicono quanto, al massimo, la risposta può scostarsi dal regime, e da qui nascono le stime con $3/|\sigma|$ e $4/|\sigma|$.
+
+\begin{figure}[H]
+  \centering
+  \vspace{0.5em}
+  \begin{tikzpicture}[>=Stealth]
+    \begin{axis}[
+      width=0.8\textwidth, height=7cm,
+      axis lines=left, xmin=0, xmax=9, ymin=0, ymax=1.5,
+      xlabel={$t$}, ylabel={$y_f(t)$},
+      xtick={3.804}, xticklabels={$T_a$},
+      ytick={1}, yticklabels={$y(\infty)$},
+      tick label style={font=\small}, label style={font=\small},
+      clip=false
+    ]
+      \fill[green!15] (axis cs:0,0.95) rectangle (axis cs:9,1.05);
+      \addplot[domain=0:9, samples=400, thick, blue]
+        {1 - exp(-0.8*x)/0.9165*sin(deg(1.8330*x)+66.42)};
+      \addplot[domain=1:9, samples=200, dashed, gray]
+        {1 + exp(-0.8*x)/0.9165};
+      \addplot[domain=0.12:9, samples=200, dashed, gray]
+        {1 - exp(-0.8*x)/0.9165};
+      \draw[dashed, gray] (axis cs:0,1) -- (axis cs:9,1);
+      \draw[dotted, red!70!black, thick] (axis cs:3.804,0) -- (axis cs:3.804,0.95);
+      \addplot[only marks, mark=*, mark size=1.8pt, red!70!black] coordinates {(3.804,0.95)};
+      \node[font=\small, green!40!black, right] at (axis cs:9.05,1) {$\pm\varepsilon\, y(\infty)$};
+    \end{axis}
+  \end{tikzpicture}
+  \vspace{0.5em}
+  \caption{Tempo di assestamento $T_a$ per una tolleranza $\varepsilon=5\%$ (stesso sistema della figura precedente). La fascia di tolleranza è in verde.}
+  \label{fig:indici_assestamento}
+\end{figure}
+
+Nel caso di un sistema con \textbf{poli reali} (ad esempio un sistema del primo ordine, con polo $p=-1/\tau$) la risposta indiciale è $y_f(t) = y(\infty)\left(1-e^{-t/\tau}\right)$ e non ha sovraelongazione. Dopo $3\tau$ la risposta ha raggiunto il $95\%$ del valore di regime, dopo $4\tau$ il $98\%$, da cui le stime $T_a\simeq 3\tau$ e $T_a \simeq 4\tau$:
+
+\begin{figure}[H]
+  \centering
+  \vspace{0.5em}
+  \begin{tikzpicture}[>=Stealth]
+    \begin{axis}[
+      width=0.8\textwidth, height=6cm,
+      axis lines=left, xmin=0, xmax=5.5, ymin=0, ymax=1.15,
+      xlabel={$t$}, ylabel={$y_f(t)/y(\infty)$},
+      xtick={1,3,4}, xticklabels={$\tau$,$3\tau$,$4\tau$},
+      ytick={0,0.632,1}, yticklabels={$0$,$63\%$,$1$},
+      tick label style={font=\small}, label style={font=\small},
+      clip=false
+    ]
+      \addplot[domain=0:5.5, samples=200, thick, blue] {1 - exp(-x)};
+      \draw[dashed, gray] (axis cs:0,1) -- (axis cs:5.5,1);
+      \draw[dotted, gray] (axis cs:0,0.632) -- (axis cs:1,0.632) -- (axis cs:1,0);
+      \draw[dotted, gray] (axis cs:3,0.95) -- (axis cs:3,0);
+      \draw[dotted, gray] (axis cs:4,0.98) -- (axis cs:4,0);
+      \addplot[only marks, mark=*, mark size=1.8pt, red!70!black]
+        coordinates {(1,0.632) (3,0.95) (4,0.98)};
+      \node[font=\small, below right] at (axis cs:3,0.95) {$95\%$};
+      \node[font=\small, below right] at (axis cs:4,0.98) {$98\%$};
+    \end{axis}
+  \end{tikzpicture}
+  \vspace{0.5em}
+  \caption{Risposta indiciale di un sistema con polo reale $p=-1/\tau$: dopo $3\tau$ il $95\%$, dopo $4\tau$ il $98\%$ del valore di regime.}
+  \label{fig:primo_ordine}
+\end{figure}
+
+\begin{observationbox}
+Per un sistema del secondo ordine senza zeri, con funzione di trasferimento
+\[
+W(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}, \qquad 0<\zeta<1,
+\]
+la sovraelongazione e il tempo di picco si possono calcolare esattamente:
+\[
+\hat{s} = \exp\!\left(-\frac{\pi\zeta}{\sqrt{1-\zeta^2}}\right), \qquad T_p = \frac{\pi}{\omega_n\sqrt{1-\zeta^2}}
+\]
+Per $\zeta=0{,}4$ e $\omega_n=2$ rad/s (le figure precedenti) otteniamo $\hat s \simeq 0{,}254$ (cioè $25{,}4\%$) e $T_p \simeq 1{,}71$ s. La sovraelongazione dipende solo dallo \textbf{smorzamento} $\zeta$.
+\end{observationbox}
+
+\begin{examplebox}
+Consideriamo la seguente funzione di trasferimento:
+\[
+W(s) = \frac{10}{(s+1)(s+100)}
+\]
+di cui vogliamo calcolare gli indici di prestazione.
+
+Notiamo innanzitutto che i poli del sistema sono:
+\[
+p_1 = -1, \qquad p_2 = -100
+\]
+ed essendo entrambi a parte reale negativa questo ci fa capire che il sistema è stabile e che possiede una \textbf{risposta a regime}.
+
+Calcoliamo ora la \textbf{risposta a regime} tramite la \textbf{risposta indiciale} e il \textbf{teorema del valore finale}:
+\[
+Y_f(s) = \frac{1}{s} \cdot W(s)
+\]
+\[
+y(\infty)=\lim_{s\to 0}s\cdot \frac{W(s)}{s} = W(0) = \frac{10}{100} = 0{,}1
+\]
+Vediamo ora il \textbf{tempo di salita}.
+
+Il \textbf{polo dominante} è $p_1=-1$, il più vicino all'asse immaginario, con costante di tempo $\tau = 1$ s. L'altro polo $p_2=-100$ è $100$ volte più veloce, quindi la sua componente si estingue quasi subito e dopo una frazione di secondo la risposta è determinata praticamente dal solo polo dominante. Per verificarlo calcoliamo la risposta indiciale esatta, scomponendo $Y_f(s)$ in fratti semplici:
+\[
+Y_f(s) = \frac{10}{s(s+1)(s+100)} = \frac{0{,}1}{s} - \frac{10/99}{s+1} + \frac{1/990}{s+100}
+\]
+e antitrasformando:
+\[
+y_f(t) = 0{,}1 - \frac{10}{99}\,e^{-t} + \frac{1}{990}\,e^{-100t}, \qquad t\ge 0
+\]
+Il terzo termine è minuscolo (al massimo $1/990 \simeq 0{,}001$) e svanisce in pochi centesimi di secondo, quindi per i calcoli possiamo trascurarlo:
+\[
+y_f(t) \simeq 0{,}1 - \frac{10}{99}\,e^{-t}
+\]
+Cerchiamo gli istanti $t_{10}$ e $t_{90}$ in cui la risposta raggiunge $0{,}01$ e $0{,}09$ (cioè il $10\%$ e il $90\%$ di $0{,}1$):
+\[
+0{,}1 - \tfrac{10}{99}e^{-t_{10}} = 0{,}01 \;\Rightarrow\; t_{10} \simeq 0{,}115 \text{ s}
+\qquad
+0{,}1 - \tfrac{10}{99}e^{-t_{90}} = 0{,}09 \;\Rightarrow\; t_{90} \simeq 2{,}313 \text{ s}
+\]
+Il \textbf{tempo di salita} è quindi:
+\[
+T_s = t_{90}-t_{10} \simeq 2{,}2 \text{ s} \qquad (= \tau \ln 9)
+\]
+Per la \textbf{sovraelongazione}, derivando la risposta troviamo:
+\[
+\dot{y}_f(t) = \frac{10}{99}\left(e^{-t} - e^{-100t}\right) > 0 \quad \forall\, t>0
+\]
+la risposta è sempre crescente: non esiste alcun massimo oltre il valore di regime, quindi $\hat s = 0$. Per lo stesso motivo il \textbf{tempo di picco} non è definito.
+
+Per il \textbf{tempo di assestamento}, essendo i poli reali, usiamo le stime con la costante di tempo del polo dominante $\tau=1$ s:
+\[
+T_a(5\%) \simeq 3\tau = 3 \text{ s} \qquad T_a(2\%) \simeq 4\tau = 4 \text{ s}
+\]
+(risolvendo esattamente si trovano $3{,}01$ s e $3{,}92$ s, in ottimo accordo con le stime).
+
+\begin{center}
+  \begin{tikzpicture}[>=Stealth]
+    \begin{axis}[
+      width=0.88\linewidth, height=6.5cm,
+      axis lines=left, xmin=0, xmax=5, ymin=0, ymax=0.12,
+      xlabel={$t$ [s]}, ylabel={$y_f(t)$},
+      xtick={1,2,3,4,5}, ytick={0,0.01,0.09,0.1},
+      yticklabels={$0$,$0{,}01$,$0{,}09$,$0{,}1$},
+      tick label style={font=\small}, label style={font=\small},
+      clip=false
+    ]
+      \fill[green!15] (axis cs:0,0.095) rectangle (axis cs:5,0.105);
+      \addplot[domain=0:5, samples=400, thick, blue]
+        {0.1 - (10/99)*exp(-x) + (1/990)*exp(-100*x)};
+      \draw[dashed, gray] (axis cs:0,0.1) -- (axis cs:5,0.1);
+      \draw[dotted, gray] (axis cs:0,0.01) -- (axis cs:0.1154,0.01);
+      \draw[dotted, gray] (axis cs:0,0.09) -- (axis cs:2.3126,0.09) -- (axis cs:2.3126,0);
+      \draw[dotted, gray] (axis cs:3.006,0.095) -- (axis cs:3.006,0);
+      \addplot[only marks, mark=*, mark size=1.8pt, red!70!black]
+        coordinates {(0.1154,0.01) (2.3126,0.09) (3.006,0.095)};
+      \node[font=\small, right, xshift=2pt] at (axis cs:0.1154,0.01) {$t_{10}\simeq 0{,}12$ s};
+      \node[font=\small, left] at (axis cs:2.28,0.03) {$t_{90}\simeq 2{,}31$ s};
+      \node[font=\small, right] at (axis cs:3.05,0.03) {$T_a(5\%)\simeq 3$ s};
+      \node[font=\small, green!40!black, right] at (axis cs:5.05,0.1) {$\pm5\%$};
+    \end{axis}
+  \end{tikzpicture}
+  \captionof{figure}{Risposta indiciale di $W(s)=10/\big((s+1)(s+100)\big)$: andamento monotono, senza sovraelongazione.}
+\end{center}
+
+Riassumendo gli \textbf{indici di prestazione} del sistema:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Indice} & \textbf{Valore} \\
+\midrule
+Valore a regime $y(\infty)=W(0)$ & $0{,}1$ \\
+Tempo di salita $T_s$ & $\simeq 2{,}2$ s \\
+Sovraelongazione $\hat s$ & $0$ (assente) \\
+Tempo di picco $T_p$ & non definito \\
+Tempo di assestamento $T_a$ ($5\%$) & $\simeq 3$ s \\
+Tempo di assestamento $T_a$ ($2\%$) & $\simeq 4$ s \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{examplebox}
+\newpage
 \section{Diagrammi di Bode}
 Nei capitoli precedenti, abbiamo approfondito il concetto della \textbf{funzione di trasferimento} $W(s)$, che sappiamo rappresentare la \textbf{relazione} che c'è tra l' \textbf{ingresso e l'uscita} del sistema:
 \[
@@ -7821,7 +8157,9 @@ a questo punto, partiamo dalla definizione di \textbf{funzione di trasferimento}
 \[
     W(s) = \frac{Y(s)}{U(s)} = \frac{Y_1(s) + Y_2(s)}{U(s)} = \frac{Y_1(s)}{U(s)} + \frac{Y_2(s)}{U(s)} = W_1(s) + W_2(s)
 \]
-abbiamo quindi che la \textbf{funzione di trasferimento} totale del sistema corrisponde alla \textbf{somma algebrica} delle funzioni di trasferimento dei singoli sottosistemi.
+\begin{notabox}
+Abbiamo quindi che la \textbf{funzione di trasferimento} totale del sistema in parallelo corrisponde alla \textbf{somma algebrica} delle funzioni di trasferimento dei singoli sottosistemi. 
+\end{notabox}
 \begin{comment}
 Matrice di osservabilità
 Sistemi continui e discreti
